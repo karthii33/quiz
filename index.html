@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+</head>
+<body>
+    <h1>Quiz</h1>
+
+    <p>1. What is the short form of "Web Application Development"?</p>
+    <input type="text" id="ans1" placeholder="Enter answer"><br><br>
+
+    <p>2. What is the short form of "HYPERTEXT MARKUP LANGUAGE"?</p>
+    <input type="text" id="ans2" placeholder="Enter answer"><br><br>
+
+    <button onclick="check()">Submit</button>
+
+    <div id="msg"></div>
+
+    <script>
+        function check() {
+            var a1 = document.getElementById("ans1").value.trim().toUpperCase();
+            var a2 = document.getElementById("ans2").value.trim().toUpperCase();
+            var m = document.getElementById("msg");
+
+            m.innerText = "";   
+            if (a1 != "WAD") {
+                m.innerText += "Question 1 is wrong. Correct answer: WAD\n";
+            }
+
+            if (a2 != "HTML") {
+                m.innerText += "Question 2 is wrong. Correct answer: HTML\n";
+            }
+
+            if (a1 == "WAD" && a2 == "HTML") {
+                m.innerText = "All answers are correct!";
+            }
+
+            else{
+                 m.innerText = "All answers are wrong!\nQuestion 1  Correct answer: WAD\nQuestion 2 is wrong. Correct answer: HTML\n";
+
+            }
+        }
+    </script>
+</body>
+</html>
